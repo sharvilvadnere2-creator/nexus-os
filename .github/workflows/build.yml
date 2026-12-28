@@ -1,0 +1,17 @@
+name: Build NEXUS OS
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and boot-test the ISO
+        run: docker run --rm --privileged -v "$PWD:/src" debian:trixie bash /src/build.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: nexus-os-v0.1
+          path: out/
+          retention-days: 7

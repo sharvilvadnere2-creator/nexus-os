@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=NEXUS System Report
+Exec=xfce4-terminal --hold -x nexus-ram-report
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;

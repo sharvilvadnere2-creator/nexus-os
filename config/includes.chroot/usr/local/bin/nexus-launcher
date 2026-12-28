@@ -1,0 +1,22 @@
+#!/bin/sh
+# Lists installed applications in the "Game" category, plus GPU/FPS tests.
+list_games() {
+  printf '%s\n%s\n' "OpenGL test with FPS" "mangohud glxgears"
+  printf '%s\n%s\n' "Vulkan test with FPS" "mangohud vkcube"
+  for f in /usr/share/applications/*.desktop "$HOME"/.local/share/applications/*.desktop; do
+    [ -f "$f" ] || continue
+    grep -q '^Categories=.*Game' "$f" || continue
+    name=$(sed -n 's/^Name=//p' "$f" | head -n1)
+    cmd=$(sed -n 's/^Exec=//p' "$f" | head -n1 | sed 's/ *%[a-zA-Z]//g')
+    printf '%s\n%s\n' "$name" "$cmd"
+  done
+}
+choice=$(list_games | yad --list --title="NEXUS Launcher" --width=520 --height=380 \
+  --text="Gaming mode: $(nexus-gaming-mode status)" \
+  --column="Game" --column="Command:HD" --print-column=2 --separator="" \
+  --button="Gaming mode on/off:2" --button="Play:0" --button="Close:1")
+case $? in
+  0) [ -n "$choice" ] && exec gamemoderun sh -c "$choice" ;;
+  2) if [ "$(nexus-gaming-mode status)" = on ]; then nexus-gaming-mode off; else nexus-gaming-mode on; fi
+     exec "$0" ;;
+esac

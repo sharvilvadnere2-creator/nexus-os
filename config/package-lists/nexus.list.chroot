@@ -1,0 +1,73 @@
+# Live system
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+user-setup
+sudo
+# Display and Intel HD 4600 (kernel i915 + Xorg modesetting + Mesa)
+xserver-xorg
+xserver-xorg-core
+xserver-xorg-input-libinput
+x11-xserver-utils
+xinit
+libgl1-mesa-dri
+mesa-vulkan-drivers
+mesa-va-drivers
+i965-va-driver
+mesa-utils
+vulkan-tools
+intel-microcode
+# Desktop
+xfce4-panel
+xfce4-session
+xfce4-settings
+xfwm4
+xfdesktop4
+xfconf
+thunar
+xfce4-terminal
+xfce4-taskmanager
+xfce4-notifyd
+xfce4-systemload-plugin
+xfce4-pulseaudio-plugin
+lightdm
+lightdm-gtk-greeter
+dbus-user-session
+dbus-x11
+polkitd
+lxpolkit
+gvfs
+udisks2
+mousepad
+synaptic
+gnome-themes-extra
+adwaita-icon-theme
+librsvg2-common
+fonts-dejavu-core
+# Audio
+pipewire-audio
+pipewire-pulse
+wireplumber
+pavucontrol
+# Network and firmware
+network-manager
+network-manager-gnome
+wpasupplicant
+wireless-regdb
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-misc-nonfree
+# Gaming and monitoring
+yad
+gamemode
+mangohud
+htop
+zram-tools
+# Tools used by the reports and for identifying hardware
+procps
+pciutils
+usbutils

@@ -1,0 +1,10 @@
+#!/bin/sh
+echo "Uptime: $(uptime -p)"
+free -m
+echo
+cpu() { awk '/^cpu /{print $2+$3+$4+$7+$8+$9, $2+$3+$4+$5+$6+$7+$8+$9}' /proc/stat; }
+a=$(cpu); sleep 3; b=$(cpu)
+echo "$a $b" | awk '{printf "CPU busy over 3 seconds: %.1f%%\n", 100*($3-$1)/($4-$2)}'
+echo
+echo "Largest processes (RSS in KiB; shared memory is counted more than once):"
+ps -eo rss,comm --sort=-rss | head -n 16

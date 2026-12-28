@@ -1,0 +1,3 @@
+# Hide internal SATA and NVMe drives from the file manager (keeps Windows out of reach of clicks).
+SUBSYSTEM=="block", ENV{ID_BUS}=="ata", ENV{UDISKS_IGNORE}="1"
+SUBSYSTEM=="block", KERNEL=="nvme*", ENV{UDISKS_IGNORE}="1"

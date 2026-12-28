@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=NEXUS Launcher
+Exec=nexus-launcher
+Icon=applications-games
+Terminal=false
+Categories=Utility;

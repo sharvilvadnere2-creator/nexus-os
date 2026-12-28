@@ -1,0 +1,17 @@
+#!/bin/sh
+exec >/dev/ttyS0 2>&1
+i=0
+while [ $i -lt 120 ]; do
+  pgrep -x xfce4-session >/dev/null && pgrep -x xfce4-panel >/dev/null && break
+  sleep 5; i=$((i+1))
+done
+sleep 90
+if pgrep -x xfce4-session >/dev/null && pgrep -x xfce4-panel >/dev/null; then
+  echo "NEXUS-SMOKE: PASS (desktop running)"
+else
+  echo "NEXUS-SMOKE: FAIL (desktop not running)"
+fi
+nexus-ram-report
+echo "Failed services:"; systemctl --failed --no-legend
+echo "NEXUS-END"
+systemctl poweroff

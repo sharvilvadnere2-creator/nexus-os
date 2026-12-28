@@ -1,0 +1,6 @@
+#!/bin/sh
+for m in $(xrandr --query | awk '/ connected/{print $1}'); do
+  base="/backdrop/screen0/monitor$m/workspace0"
+  xfconf-query -c xfce4-desktop -p "$base/last-image" -n -t string -s /usr/share/nexus/wallpaper.svg
+  xfconf-query -c xfce4-desktop -p "$base/image-style" -n -t int -s 5
+done

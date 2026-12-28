@@ -1,0 +1,9 @@
+[Unit]
+Description=NEXUS automated boot test
+ConditionKernelCommandLine=nexus.smoketest
+
+[Service]
+ExecStart=/usr/local/bin/nexus-smoketest
+
+[Install]
+WantedBy=multi-user.target
